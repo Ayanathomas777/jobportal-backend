@@ -13,10 +13,6 @@ from rest_framework import filters
 # ------------------- Company Profile Views -------------------
 
 
-
-
-
-
 class CompanyProfileListView(generics.ListAPIView):
     queryset = CompanyProfile.objects.all()
     serializer_class = CompanyProfileSerializer
@@ -119,9 +115,6 @@ class JobDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Job.objects.all()
     serializer_class = JobSerializer
     permission_classes = [IsOwnerOrReadOnly]
-
-
-
 
 
 

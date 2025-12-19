@@ -22,62 +22,6 @@ class CompanyProfileSerializer(serializers.ModelSerializer):
         return obj.user.following.filter(status="accepted").count()
 
 
-# class JobSerializer(serializers.ModelSerializer):
-#     applications_count=serializers.SerializerMethodField()
-
-#     class Meta:
-#         model = Job
-#         fields = ["id", "title", "description", "skills_required", "vacancy", "experience_required","application_deadline", "created_at","applications_count"]
-
-    
-#     def get_applications_count(self, obj):
-#         return obj.applications.count()
-
-
-# serializers.py
-# class JobSerializer(serializers.ModelSerializer):
-#     applications_count = serializers.SerializerMethodField()
-#     posted_by = serializers.ReadOnlyField(source='posted_by.id')        # id of poster
-#     posted_by_username = serializers.ReadOnlyField(source='posted_by.username')  # optional
-#     # if you want company_name to be auto-set, keep writable too.
-    
-#     class Meta:
-#         model = Job
-#         fields = [
-#             "id", "posted_by", "posted_by_username", 
-#             "title", "description", "skills_required", "vacancy",
-#             "experience_required", "application_deadline", "location",
-#             "job_type", "salary_range", "created_at", "applications_count"
-#         ]
-#         read_only_fields = ["id", "created_at", "applications_count", "posted_by", "posted_by_username"]
-    
-#     def get_applications_count(self, obj):
-#         return obj.applications.count()  # assuming reverse relation exists
-
-
-
-
-
-# class JobSerializer(serializers.ModelSerializer):
-#     applications_count = serializers.SerializerMethodField()
-#     posted_by = serializers.ReadOnlyField(source='posted_by.id')
-#     posted_by_username = serializers.ReadOnlyField(source='posted_by.username')
-
-#     class Meta:
-#         model = Job
-#         fields = [
-#             "id", "posted_by", "posted_by_username", "company_name",
-#             "title", "description", "skills_required", "vacancy",
-#             "experience_required", "application_deadline", "location",
-#             "job_type", "salary_range", "created_at", "applications_count"
-#         ]
-#         read_only_fields = [
-#             "id", "created_at", "applications_count", "posted_by",
-#             "posted_by_username", "company_name"
-#         ]
-
-#     def get_applications_count(self, obj):
-#         return obj.applications.count() if hasattr(obj, 'applications') else 0
 
 
 
@@ -123,13 +67,6 @@ class JobSerializer(serializers.ModelSerializer):
 
         # Default fallback
         return user.username
-
-
-
-
-
-
-
 
 
 

@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 class FollowViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated]
 
-    # 1️⃣ Send follow request
+    # 1️ Send follow request
     def create(self, request):
         following_id = request.data.get("following_id")
         try:
@@ -30,7 +30,7 @@ class FollowViewSet(viewsets.ViewSet):
 
         return Response(FollowSerializer(follow).data, status=status.HTTP_201_CREATED)
 
-    # 2️⃣ Accept/Reject follow request (only the target user can do this)
+    # 2️ Accept/Reject follow request (only the target user can do this)
     def update(self, request, pk=None):
         try:
             follow = Follow.objects.get(id=pk, following=request.user)
@@ -49,7 +49,7 @@ class FollowViewSet(viewsets.ViewSet):
         follow.save()
         return Response(FollowSerializer(follow).data, status=status.HTTP_200_OK)
 
-    # 3️⃣ Unfollow
+    # 3️ Unfollow
     def destroy(self, request, pk=None):
         try:
             follow = Follow.objects.get(id=pk, follower=request.user, status="accepted")
@@ -59,12 +59,12 @@ class FollowViewSet(viewsets.ViewSet):
         follow.delete()
         return Response({"message": "Unfollowed successfully"}, status=status.HTTP_200_OK)
 
-    # 4️⃣ List my followers
+    # 4️ List my followers
     def list_followers(self, request):
         followers = Follow.objects.filter(following=request.user, status="accepted")
         return Response(FollowSerializer(followers, many=True).data)
 
-    # 5️⃣ List who I am following
+    # 5️ List who I am following
     def list_following(self, request):
         following = Follow.objects.filter(follower=request.user, status="accepted")
         return Response(FollowSerializer(following, many=True).data)

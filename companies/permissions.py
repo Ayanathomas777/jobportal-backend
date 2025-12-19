@@ -40,9 +40,6 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
     
 
 
-
-
-
 class IsCommentOwnerOrEventOwnerOrReadOnly(permissions.BasePermission):
     """
     - Anyone can read (GET).

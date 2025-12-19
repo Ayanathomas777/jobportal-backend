@@ -1,144 +1,3 @@
-# from django.shortcuts import render
-# from rest_framework.views  import APIView
-# from rest_framework.response import Response
-# from rest_framework import status, permissions
-# from .serializers import SignupSerializer, VerifyOTPSerializer, ResendOTPSerializer, SigninSerializer,ChangePasswordSerializer,ForgotPasswordSerializer,ResetPasswordSerializer
-# from rest_framework.authtoken.models import Token
-# from django.contrib.auth.models import User
-# from django.contrib.auth.hashers import check_password
-# from django.utils import timezone
-# from .models import OTP
-# from.utils import generate_otp, send_otp_email
-# import random
-
-
-# class SignupView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         serializer = SignupSerializer(data=request.data)
-#         if serializer.is_valid():
-#             serializer.save()
-#             return Response({"detail": "OTP sent to email."}, status=status.HTTP_201_CREATED)
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-# class VerifyOTPView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         serializer = VerifyOTPSerializer(data=request.data)
-#         if serializer.is_valid():
-#             serializer.save()
-#             return Response({"detail": "Account activated. You can now login."}, status=status.HTTP_200_OK)
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-# class ResendOTPView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         serializer = ResendOTPSerializer(data=request.data)
-#         if serializer.is_valid():
-#             serializer.save()
-#             return Response({"detail": "OTP resent to your email."}, status=status.HTTP_200_OK)
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-# class SigninView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         serializer = SigninSerializer(data=request.data)
-#         if serializer.is_valid():
-#             user = serializer.validated_data['user']
-#             token, created = Token.objects.get_or_create(user=user)
-#             return Response({"token": token.key, "message": "Login successful."}, status=status.HTTP_200_OK)
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-
-
-
-
-# class ChangePasswordView(APIView):
-#     permission_classes = [permissions.IsAuthenticated]
-
-#     def post(self, request):
-#         serializer = ChangePasswordSerializer(data=request.data)
-#         if serializer.is_valid():
-#             user = request.user
-#             current_password = serializer.validated_data['current_password']
-#             new_password = serializer.validated_data['new_password']
-
-#             if not user.check_password(current_password):
-#                 return Response({"error": "Current password is incorrect"}, status=status.HTTP_400_BAD_REQUEST)
-
-#             if current_password == new_password:
-#                 return Response({"error": "New password cannot be same as old password"}, status=status.HTTP_400_BAD_REQUEST)
-
-#             user.set_password(new_password)
-#             user.save()
-#             return Response({"detail": "Password changed successfully"}, status=status.HTTP_200_OK)
-
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-
-# class ForgotPasswordView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         email = request.data.get("email")
-#         if not email:
-#             return Response({"error": "Email is required"}, status=status.HTTP_400_BAD_REQUEST)
-
-#         try:
-#             user = User.objects.get(email=email)
-#         except User.DoesNotExist:
-#             return Response({"error": "No account with this email"}, status=status.HTTP_400_BAD_REQUEST)
-
-        
-#         OTP.objects.filter(user=user, is_used=False).update(is_used=True)
-
-        
-#         otp_code = generate_otp()
-#         OTP.objects.create(user=user, code=otp_code)
-
-
-#         send_otp_email(user.email, user.first_name, otp_code)
-
-#         return Response({"detail": "OTP sent to your email"}, status=status.HTTP_201_CREATED)
-
-
-
-# class ResetPasswordView(APIView):
-#     permission_classes = [permissions.AllowAny]
-
-#     def post(self, request):
-#         serializer = ResetPasswordSerializer(data=request.data)
-#         if serializer.is_valid():
-#             email = serializer.validated_data['email']
-#             otp = serializer.validated_data['otp']
-#             new_password = serializer.validated_data['new_password']
-
-#             try:
-#                 user = User.objects.get(email=email)
-#             except User.DoesNotExist:
-#                 return Response({"error": "User not found"}, status=status.HTTP_400_BAD_REQUEST)
-
-        
-#             otp_obj = OTP.objects.filter(user=user, code=otp, is_used=False).order_by("-created_at").first()
-#             if not otp_obj:
-#                 return Response({"error": "Invalid or expired OTP"}, status=status.HTTP_400_BAD_REQUEST)
-
-    
-#             user.set_password(new_password)
-#             user.save()
-
-            
-#             otp_obj.is_used = True
-#             otp_obj.save()
-
-#             return Response({"detail": "Password reset successful"}, status=status.HTTP_200_OK)
-
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 
 # accounts/views.py
@@ -189,17 +48,6 @@ class ResendOTPView(APIView):
 
 
 
-# class SigninAPIView(APIView):
-#     def post(self, request):
-#         serializer = SigninSerializer(data=request.data)
-#         if serializer.is_valid():
-#             user = serializer.validated_data['user']
-#             refresh = RefreshToken.for_user(user)
-#             return Response({
-#                 "refresh": str(refresh),
-#                 "access": str(refresh.access_token),
-#             }, status=status.HTTP_200_OK)
-#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 
@@ -313,18 +161,7 @@ class MyprofileView(APIView):
             return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    # def put(self, request):
-    #     serializer = MyprofileSerializer(
-    #         request.user,
-    #         data=request.data,
-    #         partial=False,
-    #         context={"request": request},
-    #     )
-    #     if serializer.is_valid():
-    #         serializer.save()
-    #         return Response(serializer.data, status=status.HTTP_200_OK)
-    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
+   
 
     
 

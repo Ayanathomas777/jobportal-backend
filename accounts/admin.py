@@ -45,29 +45,6 @@ except Exception:
 admin.site.register(User, CustomUserAdmin)
 
 
-# --- UserProfile admin ---
-# class UserProfileAdmin(admin.ModelAdmin):
-#     list_display = ("get_email", "role")
-#     search_fields = ("user__email", "user__first_name", "user__last_name")
-#     list_filter = ("role",)
-
-#     list_display = ("user", "role", "phone", "photo_thumb")
-#     readonly_fields = ("photo_thumb",)
-#     search_fields = ("user__email", "user__first_name", "user__last_name")
-#     list_filter = ("role",)
-
-#     def photo_thumb(self, obj):
-#         if obj.photo:
-#             return mark_safe(f'<img src="{obj.photo.url}" style="height:60px;border-radius:8px;" />')
-#         return "-"
-#     photo_thumb.short_description = "Photo"
-
-#     def get_email(self, obj):
-#         return obj.user.email
-#     get_email.short_description = "User Email"
-
-
-# admin.site.register(UserProfile, UserProfileAdmin)
 
 
 
@@ -88,7 +65,6 @@ class UserProfileAdmin(admin.ModelAdmin):
     get_email.short_description = "User Email"
 
 
-# admin.site.register(UserProfile, UserProfileAdmin)
 
 
 
@@ -185,7 +161,7 @@ class TokenAdmin(admin.ModelAdmin):
     user_email.short_description = "User Email"
 
 
-# admin.site.register(Token, TokenAdmin)
+
 
 
 @admin.register(UserProfile)
